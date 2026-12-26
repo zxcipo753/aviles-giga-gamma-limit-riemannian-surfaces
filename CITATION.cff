@@ -1,0 +1,32 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint when using the paper, the Lean 4 development or the arithmetic checks."
+type: software
+title: "The Aviles–Giga Γ-limit on Riemannian surfaces"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.1.0"
+doi: "10.5281/zenodo.25667016"
+license: MIT
+repository-code: "https://github.com/zxcipo753/aviles-giga-gamma-limit-riemannian-surfaces"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "The Aviles–Giga Γ-limit on Riemannian surfaces"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  date-published: "2026-12-27"
+  doi: "10.5281/zenodo.25667016"
