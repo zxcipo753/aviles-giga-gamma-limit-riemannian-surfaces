@@ -1,10 +1,10 @@
 # The Aviles–Giga Γ-limit on Riemannian surfaces
 
 **Peiwei Wu and Qian Peng** · December 27, 2026  
-Version 1.1.0 · [Zenodo concept DOI 10.5281/zenodo.25667016](https://doi.org/10.5281/zenodo.25667016) · [Citation](CITATION.cff)  
+Version 1.2.0 · [Zenodo concept DOI 10.5281/zenodo.25667016](https://doi.org/10.5281/zenodo.25667016) · [Citation](CITATION.cff)  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Arithmetic checks](verify.py) · [Lean 4 archive](curved-surface-aviles-giga-lean4-l106.tar.xz) · [Checksums](SHA256SUMS.txt)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Arithmetic checks](verify.py) · [Lean 4 archive](curved-surface-ag-lean4-l129.tar.xz) · [Checksums](SHA256SUMS.txt)
 
 This paper follows [Peng and Wu’s planar free and clamped theorem](https://doi.org/10.5281/zenodo.25660176). It treats scalar potentials on compact smooth Riemannian surfaces, including nonorientable and closed components. A boundary may be Lipschitz, with the metric extending smoothly through the graph.
 
@@ -41,26 +41,38 @@ $(\Psi(p)-\Psi(q))\cdot(p-q)$ in (22). At $p=q$ the lifted angle difference is z
 
 ## What Lean 4 verifies
 
-Version 1.1.0 adds a partial formalization. The statements and proofs of Theorems A–D are unchanged. The passage to surface measures, Sobolev trace and extension arguments, and construction of recovery sequences remain analytic.
+**Lemma 7.1 in lifted angular coordinates is the strongest numbered result proved in the companion.** For each closed arc of length less than $2\pi$, `periodic_arc_entropy` constructs a single smooth periodic entropy that satisfies (22) with coefficient $1/12$ for all pairs on the arc, including $p=q$. Theorems A–D and the full Γ-limit remain analytic. In particular, the companion does not construct the mean trace, identify the global surface measures or produce recovery sequences.
 
-| Part of the paper | What the companion proves |
+Version 1.2.0 preserves the paper’s theorem statements and proofs. The companion retains 44 modules and adds five, giving **49 modules** plus the import file `CurvedAG.lean`. The **280 explicit proof statements** comprise 205 theorems and 75 lemmas, including auxiliary results and implications with geometric hypotheses.
+
+| New module | Result and hypotheses |
 | --- | --- |
-| Local identities and jump costs | Moving-frame and normal-coordinate jet identities, the signed determinant estimate, the cubic jump law and the reversal cost $4/3$ |
-| Opposite sublevels | A finite mesh count and cancellation under the stated incidence, Euler and angle hypotheses |
-| Lemma 7.1 and approximation | The angular estimate in lifted coordinates, estimates for the flat lens and bounds for prescribed patches |
-| Boundary data | A fractional regularity criterion for the boundary differential in a graph chart |
+| `WarpedDisk` | Computes total turn from a differentiable tangent lift with integrable derivative and an integrable connection term. Proves radial cancellation from the warping function and its prescribed derivatives and pole data. The geometric interpretation uses the curvature formulas and the radial Euler count. |
+| `SublevelTurn` | Derives the weight $M_*-V$ by Fubini and the signed balance $K_D^- - K_D^+$ in (9) under the hypotheses below. |
+| `OptimalWall` | For $a>0$, proves that $a\tanh(at)$ attains the minimum $4a^3/3$ among differentiable finite-energy profiles with limits $-a$ and $a$. |
+| `Calibration` | For compatible measurable unit fields and a finite plane measure $\sigma$, continuous tests recover the reversal cost $(4/3)\sigma\{p=n\}$. The fields are inputs. |
+| `GraphClamp` | For a Lipschitz graph under the chart and normal assumptions and two-sided positive speed bounds, existence of a clamped boundary differential is equivalent to finiteness of the weighted normal and scalar slope half-seminorms. The witness is a differential. Existence of a potential requires the analytic extension argument. |
 
-The archive contains 45 Lean modules with 258 project theorems and lemmas. The recorded Nanoda check covers 46,554 declarations including dependencies. The full proofs of Theorems A–D remain outside the formalization.
+**Sublevels in (9).** In `integrate_sublevels` and `integrated_turning` the reference measure $\mu$ is s-finite (`[SFinite μ]`), a countable sum of finite measures. Assume $V\le M_*$ almost everywhere and product integrability of $K(x)\mathbf{1}_{\{V(x)<t\le M_*\}}$. The height integral runs over $\mathbb R$. To use the paper’s window, extend all level terms, including the Euler characteristic $\chi$, by zero outside $(L,M_*]$. The signed balance assumes integrability of the remaining terms, the almost-everywhere level Gauss–Bonnet identity, the integrated wall and contact coarea identities and the divergence balance.
 
-To check the downloaded files and inspect the proofs, run these commands in the package directory before rebuilding the PDF.
+**Patch costs in Section 7.** For a finite measure $\nu$ on $X$, a tolerance $\eta\ge0$ and a finite family of pairwise disjoint measurable patches $L_i$, `patch_allowances` proves $\sum_i\eta\nu(L_i)/(1+\nu(X))\le\eta$. The separate `patch_wall_comparison` assumes the local wall condition and integrability on each patch. It allows infinite total measure.
+
+Other retained proofs include moving-frame and normal-coordinate identities, the signed determinant estimate, the cubic jump law for compatible traces, finite mesh cancellation under incidence, Euler and angle hypotheses, and flat lens estimates.
+
+### Checking the archive
+
+Run these checks in the package directory before rebuilding the PDF.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-tar -xJf curved-surface-aviles-giga-lean4-l106.tar.xz
+tar -xJf curved-surface-ag-lean4-l129.tar.xz
 (cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+(cd LEAN_BUNDLE && python3 -I -B check_hashes.py --manifest fcc28aa04f1052ffe55b393146910a284f09a92a25ec2e12838c5e9bf6245452)
 ~~~
 
-Start with `LEAN_BUNDLE/SCOPE.md` for the hypotheses and `coverage.json` for links between the paper and individual results. The bundle’s `verification.json` records the toolchain, checks and source hash for the original manuscript. Its DOI and hash refer to version 1.0.0. The outer checksum file covers this package. The bundle’s README describes the Linux environment used for replay.
+The Python reader checks file integrity and saved records without running Lean. The four recorded remote checks passed (build, LeanChecker, paranoid export check and Nanoda). Nanoda checked 46,935 declarations including dependencies.
+
+Inside `LEAN_BUNDLE/`, start with `SCOPE.md` and consult `logs/signatures.log` for exact hypotheses and `logs/sources.json` for source locations. The unchanged bundle’s manuscript DOI, line references and source hash refer to the [version 1.1.0 manuscript](https://doi.org/10.5281/zenodo.25669317) used for verification. The outer `SHA256SUMS.txt` covers the current package.
 
 ## Reproducing the calculations
 

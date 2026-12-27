@@ -3073,13 +3073,58 @@ checks the flux contraction in Proposition~\ref{polar-estimate}. For
 product rule and the two disk factors. The convergence arguments are
 analytic.
 
+\Needspace{15\baselineskip}
 \section*{Formalization scope}
-The companion Lean~4 development verifies the pointwise moving-frame and normal-coordinate jet identities, the signed determinant estimate, the cubic jump law with reversal cost $4/3$, and Lemma~\ref{arc-lemma} in lifted angular coordinates.
-It also proves a finite mesh analogue of the opposite-sign count and cancellation, estimates for the flat lens and for prescribed patches, and a fractional regularity criterion for the boundary differential in a graph chart.
-The passage to surface measures, the Sobolev trace and extension arguments, the construction of recovery sequences, and the proofs of Theorems~A--D remain analytic.
+The strongest numbered result proved in the Lean~4 companion is
+Lemma~\ref{arc-lemma} in lifted angular coordinates. For each closed arc
+of length less than $2\pi$, the construction gives a single smooth periodic
+entropy for all pairs on the arc. The pairing in \eqn{arc} includes
+coincident endpoints. The proofs of Theorems~A--D, including the full
+$\Gamma$-limit, remain analytic.
+
+\topic{Local identities and wall costs}
+The formal proofs cover moving-frame and normal-coordinate jet identities,
+the signed determinant estimate and the cubic jump law for compatible
+traces. For $a>0$, the profile $a\tanh(at)$ minimizes the one-dimensional
+energy among differentiable profiles of finite energy with limits $-a$
+and $a$ at the two ends of the line. Its cost is $4a^3/3$.
+
+\topic{Turning and sublevels}
+For a differentiable tangent lift $\theta$ with integrable derivative
+and an integrable connection term $\omega$, the total turn along an arc
+is $\theta(b)-\theta(a)+\int_a^b\omega$. The companion also proves radial
+cancellation on warped disks under the stated pole and regularity
+conditions, and finite mesh cancellation under incidence, Euler and
+angle hypotheses.
+
+For the Fubini step in \eqn{turning}, the reference measure $\mu$ is
+$s$-finite (\texttt{[SFinite }$\mu$\texttt{]}), that is, a countable
+sum of finite measures. Assume $V\le M_*$ almost everywhere and product
+integrability of $K(x)\ind_{\{V(x)<t\le M_*\}}$. Integrating in $t$
+gives the weight $M_*-V(x)$. For the integrals over $\R$, extend all
+level terms, including $\chi$, by zero outside $(L,M_*]$. Assuming
+integrability of the remaining terms, the proof derives the signed
+balance $K_D^--K_D^+$ from the level Gauss--Bonnet identity, two
+integrated coarea identities and the divergence balance.
+
+\topic{Lenses and patches}
+The formal estimates cover the flat lens and prescribed patches.
+For a finite family of pairwise disjoint measurable patches $L_i$,
+a finite measure $\nu$ on $X$ and $\eta\ge0$, the relative allowances
+$\eta\nu(L_i)/(1+\nu(X))$ sum to at most $\eta$. The separate wall
+comparison uses integrability on each patch and allows $\nu(X)=\infty$.
+
+\topic{Boundary data}
+In a Lipschitz graph chart with the stated metric and normal data and
+speed bounded above and away from zero, the companion proves the
+fractional regularity criterion for the boundary differential. Given
+compatible measurable unit fields and a finite measure in the plane,
+calibration by continuous tests yields the reversal cost $4/3$ per unit
+mass. The construction of traces, Sobolev extension, passage to surface
+measures and construction of recovery sequences remain analytic.
 
 \section*{Author contributions and use of AI}
-This manuscript was prepared with AI assistance from Antigravity and Codex for proof exploration, computational verification, Lean 4 formalization, and manuscript editing. All mathematical statements, proofs, and conclusions were reviewed and verified by the authors, who take full responsibility for the work.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \begin{thebibliography}{ADLM}
